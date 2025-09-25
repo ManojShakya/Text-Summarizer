@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Batch Text Summarizer</title>
+</head>
+<body>
+    <h1>Batch Summarizer</h1>
+    <form method="POST">
+        <textarea name="texts" rows="12" cols="60" placeholder="Enter one text per line..."></textarea><br><br>
+        <label>Max Length:</label>
+        <input type="number" name="max_len" value="130"><br><br>
+        <label>Min Length:</label>
+        <input type="number" name="min_len" value="30"><br><br>
+        <button type="submit">Summarize Batch</button>
+    </form>
+
+    {% if summaries %}
+        <h2>Summaries:</h2>
+        <ul>
+        {% for s in summaries %}
+            <li>{{ s }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    <br>
+    <a href="/">Go to Single Summarizer</a>
+</body>
+</html>
